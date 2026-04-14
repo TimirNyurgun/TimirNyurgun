@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Интерактив | Тимир уонна Ньургун</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat Alternates', sans-serif;
+            background-image: url('img/background.png');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            padding-top: 140px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ФИКСИРОВАННЫЙ ХЕДЕР */
+        .header {
+            background: transparent;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .menu-wrapper {
+            background: white;
+            border-radius: 60px;
+            border: 2px solid #6bb5e8;
+            padding: 12px 30px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-left a, .nav-right a {
+            color: #2c6e9e;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 16px;
+            border-radius: 40px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-left a:hover, .nav-right a:hover {
+            background: rgba(44, 110, 158, 0.1);
+        }
+
+        /* СОЛНЦЕ */
+        .sun-block {
+            position: absolute;
+            top: 95%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sun-icon {
+            width: 400px;
+            height: 250px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            position: relative;
+        }
+
+        .sun-icon:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
+
+        .sun-text {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .sun-text .line1 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2c6e9e;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .sun-text .line2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2c6e9e;
+            display: block;
+        }
+
+        /* Основной контент */
+        .main-content {
+            flex: 1;
+        }
+
+        .content {
+            padding: 40px 0;
+        }
+
+        /* Секция с играми */
+        .games-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-card h2 {
+            font-size: 1.8rem;
+            color: #2c6e9e;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .game-card h2 i {
+            color: #FFB347;
+        }
+
+        /* РАСКРАСКА */
+        .coloring-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .canvas-container {
+            background: white;
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        canvas {
+            border-radius: 15px;
+            cursor: pointer;
+            background: white;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: transform 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.active {
+            border: 3px solid #2c6e9e;
+            transform: scale(1.1);
+        }
+
+        .clear-btn {
+            background: #FFB347;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #1e3b4f;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+
+        /* КРЕСТИКИ-НОЛИКИ */
+        .tic-tac-toe {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            grid-template-rows: repeat(3, 80px);
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        .cell {
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c6e9e;
+        }
+
+        .cell:hover {
+            transform: scale(1.02);
+            background: #f0f0f0;
+        }
+
+        .game-status {
+            font-size: 1.2rem;
+            color: #2c6e9e;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            background: #FFB347;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 30px;
+            color: #1e3b4f;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ТЕСТ (заглушка) */
+        .test-placeholder {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .test-placeholder i {
+            font-size: 4rem;
+            color: #FFB347;
+            margin-bottom: 20px;
+        }
+
+        .test-placeholder p {
+            font-size: 1.2rem;
+            color: #2c6e9e;
+            margin-bottom: 20px;
+        }
+
+        .coming-soon {
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            padding: 15px;
+            color: #2c6e9e;
+            font-weight: 600;
+        }
+
+        footer {
+            background: rgba(30, 60, 90, 0.8);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: auto;
+        }
+
+        @media (max-width: 900px) {
+            body { padding-top: 180px; }
+            .games-section { grid-template-columns: 1fr; }
+            .board { grid-template-columns: repeat(3, 70px); grid-template-rows: repeat(3, 70px); }
+            .sun-icon { width: 250px; height: 160px; }
+            .header-row { flex-direction: column; gap: 12px; }
+            .nav-left, .nav-right { justify-content: center; }
+            .sun-block {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 10px auto;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .board { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 60px); }
+            .cell { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="menu-wrapper">
+            <div class="header-row">
+                <div class="nav-left">
+                    <a href="index.html">Главная</a>
+                    <a href="index.html#about-multik">О мультсериале</a>
+                    <a href="index.html#characters-slider">Персонажи</a>
+                </div>
+                <div class="nav-right">
+                    <a href="mypage.html">Интерактив</a>
+                    <a href="watch.html">Смотреть</a>
+                    <a href="index.html#contact">Контакты</a>
+                </div>
+            </div>
+            <div class="sun-block">
+                <img src="img/sun.png" alt="Солнце" class="sun-icon">
+                <div class="sun-text">
+                    <span class="line1">Тимир уонна</span>
+                    <span class="line2">Ньургун</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="container content">
+        <div class="games-section">
+            <!-- 1. РАСКРАСКА -->
+            <div class="game-card">
+                <h2><i class="fas fa-paintbrush"></i> Раскраска</h2>
+                <div class="coloring-area">
+                    <div class="canvas-container">
+                        <canvas id="coloringCanvas" width="300" height="300"></canvas>
+                    </div>
+                    <div class="color-picker">
+                        <div class="color-btn" style="background: #FF6B6B;" data-color="#FF6B6B"></div>
+                        <div class="color-btn" style="background: #4ECDC4;" data-color="#4ECDC4"></div>
+                        <div class="color-btn" style="background: #45B7D1;" data-color="#45B7D1"></div>
+                        <div class="color-btn" style="background: #96CEB4;" data-color="#96CEB4"></div>
+                        <div class="color-btn" style="background: #FFEAA7;" data-color="#FFEAA7"></div>
+                        <div class="color-btn" style="background: #DDA0DD;" data-color="#DDA0DD"></div>
+                        <div class="color-btn" style="background: #000000;" data-color="#000000"></div>
+                    </div>
+                    <button class="clear-btn" id="clearCanvas">Очистить</button>
+                </div>
+            </div>
+
+            <!-- 2. КРЕСТИКИ-НОЛИКИ -->
+            <div class="game-card">
+                <h2><i class="fas fa-gamepad"></i> Крестики-нолики</h2>
+                <div class="tic-tac-toe">
+                    <div class="board" id="board">
+                        <!-- 9 клеток будут созданы через JS -->
+                    </div>
+                    <div class="game-status" id="gameStatus">Ваш ход (X)</div>
+                    <button class="reset-btn" id="resetGame">Новая игра</button>
+                </div>
+            </div>
+
+            <!-- 3. ТЕСТ (заглушка) -->
+            <div class="game-card">
+                <h2><i class="fas fa-question-circle"></i> Тест</h2>
+                <div class="test-placeholder">
+                    <i class="fas fa-clock"></i>
+                    <p>🎯 Тест скоро появится!</p>
+                    <div class="coming-soon">
+                        <i class="fas fa-smile-wink"></i> Завтра уже будет готово!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 Мультсериал «Тимир уонна Ньургун» | Играй, рисуй и познавай!</p>
+</footer>
+
+<script>
+    // ========== РАСКРАСКА ==========
+    const canvas = document.getElementById('coloringCanvas');
+    const ctx = canvas.getContext('2d');
+    let currentColor = '#FF6B6B';
+    let painting = false;
+
+    // Заливаем белым фоном
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Рисование
+    function draw(e) {
+        if (!painting) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        
+        let clientX, clientY;
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+            e.preventDefault();
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+        
+        const x = (clientX - rect.left) * scaleX;
+        const y = (clientY - rect.top) * scaleY;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 15, 0, Math.PI * 2);
+        ctx.fillStyle = currentColor;
+        ctx.fill();
+    }
+
+    canvas.addEventListener('mousedown', (e) => { painting = true; draw(e); });
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', () => { painting = false; });
+    canvas.addEventListener('mouseleave', () => { painting = false; });
+    
+    // Touch events
+    canvas.addEventListener('touchstart', (e) => { painting = true; draw(e); });
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', () => { painting = false; });
+
+    // Выбор цвета
+    document.querySelectorAll('.color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentColor = btn.dataset.color;
+        });
+    });
+    document.querySelector('.color-btn').classList.add('active');
+
+    // Очистка
+    document.getElementById('clearCanvas').addEventListener('click', () => {
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    });
+
+    // ========== КРЕСТИКИ-НОЛИКИ ==========
+    let board = ['', '', '', '', '', '', '', '', ''];
+    let currentPlayer = 'X';
+    let gameActive = true;
+    let aiMode = true; // Игра с ИИ
+
+    const winPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    function createBoard() {
+        const boardElement = document.getElementById('board');
+        boardElement.innerHTML = '';
+        for (let i = 0; i < 9; i++) {
+            const cell = document.createElement('div');
+            cell.classList.add('cell');
+            cell.dataset.index = i;
+            cell.textContent = board[i];
+            cell.addEventListener('click', () => handleMove(i));
+            boardElement.appendChild(cell);
+        }
+    }
+
+    function handleMove(index) {
+        if (!gameActive || board[index] !== '' || (aiMode && currentPlayer !== 'X')) return;
+        
+        makeMove(index, 'X');
+        
+        if (gameActive && aiMode && currentPlayer === 'O') {
+            setTimeout(aiMove, 300);
+        }
+    }
+
+    function makeMove(index, player) {
+        board[index] = player;
+        updateBoard();
+        
+        if (checkWin(player)) {
+            document.getElementById('gameStatus').textContent = player === 'X' ? '🎉 Ты выиграл! 🎉' : '🤖 ИИ выиграл!';
+            gameActive = false;
+            return;
+        }
+        
+        if (isDraw()) {
+            document.getElementById('gameStatus').textContent = 'Ничья!';
+            gameActive = false;
+            return;
+        }
+        
+        currentPlayer = player === 'X' ? 'O' : 'X';
+        document.getElementById('gameStatus').textContent = currentPlayer === 'X' ? 'Ваш ход (X)' : 'Ход ИИ (O)...';
+    }
+
+    function aiMove() {
+        if (!gameActive) return;
+        
+        // Простой ИИ: выбирает случайную пустую клетку
+        let emptyIndices = board.map((cell, idx) => cell === '' ? idx : null).filter(v => v !== null);
+        if (emptyIndices.length > 0) {
+            const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+            makeMove(randomIndex, 'O');
+        }
+    }
+
+    function checkWin(player) {
+        return winPatterns.some(pattern => {
+            return pattern.every(index => board[index] === player);
+        });
+    }
+
+    function isDraw() {
+        return board.every(cell => cell !== '');
+    }
+
+    function updateBoard() {
+        const cells = document.querySelectorAll('.cell');
+        cells.forEach((cell, idx) => {
+            cell.textContent = board[idx];
+        });
+    }
+
+    function resetGame() {
+        board = ['', '', '', '', '', '', '', '', ''];
+        currentPlayer = 'X';
+        gameActive = true;
+        updateBoard();
+        document.getElementById('gameStatus').textContent = 'Ваш ход (X)';
+        createBoard();
+    }
+
+    document.getElementById('resetGame').addEventListener('click', resetGame);
+    
+    // Инициализация
+    createBoard();
+</script>
+</body>
+</html>
